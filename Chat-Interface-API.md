@@ -93,7 +93,7 @@ Index Values:
 
 # URL Endpoints for REST API
 
-#### Applications making API requests to the Chat module must have valid API access token. Access tokens are granted by the application administrator.
+* Applications making API requests to the Chat module must have valid API access token. Access tokens are granted by the application administrator.
 
 * host domain = http://patient-care-system-api.us-east-1.elasticbeanstalk.com/
 
