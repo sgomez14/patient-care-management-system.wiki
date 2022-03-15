@@ -25,7 +25,7 @@ Developers can validate their JSONs with this API call.
 
 # URL Endpoints for REST API
 
-* host domain = http://device-api.us-east-1.elasticbeanstalk.com/
+* host domain = http://patient-care-system-api.us-east-1.elasticbeanstalk.com/
 
 *  [host domain]/device/send-measurements/[json string]
     * must make POST request with json string added at the end of URL
