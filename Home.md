@@ -59,6 +59,21 @@ Figure 7 now provides the result of removing a device.
 ![image](https://user-images.githubusercontent.com/30096097/158497424-37cb10a0-14b8-4ee4-ab5f-6e2b39086337.png)
 
 
+## Lessons Learned from Device and Chat Module Development
+
+I gained an appreciation for designing how to communicate that a function call within my system worked. My design includes returning a list where the first index is a boolean, index two is a message describing what happened, index three is HTTP response code. Sometimes, a fourth element is included to provide data to the calling function. I chose this design because it made it simple to query whether a function call worked. More importantly, the message provides actionable information if an error occurs. Lastly, the HTTP response codes aid in differentiating whether a call failed because of a conflict in the data or because the data requested simply does not exist in the system.
+
+
+A second valuable lesson was logging events throughout the application, especially errors. These logged errors were viable in debugging the AWS API deployment. When I put the Chat module on AWS, I was perplexed as to why my local MongoDB calls worked fine within my local development environment, but did not within AWS. The AWS logs repeatedly showed a ServerTimeOut exception. This reminded me that I needed to add my AWS deployment IP address to MongoDB's IP access list. Logs can shine some light to the dark pit of inexplicable software bugs. They are even more important in distributed deployment like AWS where the go-to `print(error message)` to terminal is not possible and/or practical. 
+
+
+## Further Development for Device and Chat Modules
+
+The Device modules simulates a database for measurements and device IDs with local Python lists. However, I implement a connection to a cloud MongoDB database in the Chat module. I wish to implement a MongoDB database for the Device module as well.
+
+The Chat module API calls for requesting stored messages work marvelously. They are able to verify a access tokens and querying the database. However, there is some bug with the validate and store message calls that prevents them executing properly. Small JSON strings pass easily in the API call, but big JSON chat packets cause the transmission to fail. This issue requires further investigation. 
+
+
 
 
 
